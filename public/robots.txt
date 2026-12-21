@@ -2,5 +2,4 @@
 User-agent: *
 Allow: /
 
-# TODO once you have a domain, add your sitemap here, e.g.:
-# Sitemap: https://your-domain.com/sitemap.xml
+Sitemap: https://www.scratchworkmath.com/sitemap.xml
