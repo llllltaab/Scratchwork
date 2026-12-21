@@ -1,0 +1,60 @@
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  /* Handwritten font + color for the background math doodles */
+  --font-hand: "Caveat", cursive;
+  --color-doodle: rgb(96 165 250 / 0.55);
+  /* Serif font for the math symbols on the cards */
+  --font-math: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
+}
+
+@layer base {
+  :root {
+    /* Notebook paper settings — tweak these to adjust the look */
+    --paper-color: #f8fafc;
+    --grid-color: rgb(59 130 246 / 0.16);
+    --grid-size: 30px;
+    --margin-color: rgb(239 68 68 / 0.4);
+    --margin-offset: 96px;
+    --margin-width: 1.5px;
+  }
+
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: var(--paper-color);
+    background-image:
+      /* red margin line */
+      linear-gradient(
+        to right,
+        transparent var(--margin-offset),
+        var(--margin-color) var(--margin-offset),
+        var(--margin-color) calc(var(--margin-offset) + var(--margin-width)),
+        transparent calc(var(--margin-offset) + var(--margin-width))
+      ),
+      /* horizontal grid lines */
+      linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px),
+      /* vertical grid lines */
+      linear-gradient(to right, var(--grid-color) 1px, transparent 1px);
+    background-size:
+      100% 100%,
+      var(--grid-size) var(--grid-size),
+      var(--grid-size) var(--grid-size);
+  }
+
+  /* Tablets: pull the margin line in a bit */
+  @media (max-width: 1024px) {
+    :root {
+      --margin-offset: 64px;
+    }
+  }
+
+  /* Phones: tighter margin and slightly smaller squares */
+  @media (max-width: 640px) {
+    :root {
+      --margin-offset: 32px;
+      --grid-size: 24px;
+    }
+  }
+}
