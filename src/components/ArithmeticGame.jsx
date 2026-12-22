@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 import RoundResults from "./RoundResults.jsx";
 import { saveRound } from "../utils/history.js";
@@ -52,6 +52,8 @@ export default function ArithmeticGame({ settings, onChangeSettings }) {
     const [skipped, setSkipped] = useState(0);
     const [skipMessage, setSkipMessage] = useState("");
     const [timeLeft, setTimeLeft] = useState(duration);
+    // Points at the answer box, so Skip can put the cursor back in it (keeps the phone keyboard open).
+    const inputRef = useRef(null);
 
     // Countdown: every time timeLeft changes, wait 1 second and take 1 off.
     // When it reaches 0 we stop, and the results screen below shows up.
@@ -101,6 +103,12 @@ export default function ArithmeticGame({ settings, onChangeSettings }) {
         setSkipMessage(`Skipped. The answer was ${problem.answer}`);
         setProblem(generateProblem(settings));
         setAnswer("");
+
+        // On phones, tapping Skip can take focus away from the box and close the keyboard.
+        // Putting the focus back right away keeps it open so you can type the next answer.
+        if (inputRef.current) {
+            inputRef.current.focus();
+        }
     };
 
     const playAgain = () => {
@@ -126,7 +134,9 @@ export default function ArithmeticGame({ settings, onChangeSettings }) {
     }
 
     return (
-        <main className="mx-auto flex min-h-screen max-w-xl flex-col justify-center px-6 pb-12 pt-28 lg:py-12">
+        // On phones the card sits near the top (justify-start) instead of the middle, so the problem
+        // and the answer box stay visible above the keyboard. Bigger screens keep it centered.
+        <main className="mx-auto flex min-h-screen max-w-xl flex-col justify-start px-6 pb-12 pt-24 sm:justify-center sm:pt-28 lg:py-12">
             <div className="mb-4 flex justify-between font-semibold text-slate-600">
                 <span>Seconds left: {timeLeft}</span>
                 <span>
@@ -142,6 +152,7 @@ export default function ArithmeticGame({ settings, onChangeSettings }) {
                 <input
                     type="text"
                     inputMode="numeric"
+                    ref={inputRef}
                     autoFocus
                     value={answer}
                     onChange={handleAnswerChange}

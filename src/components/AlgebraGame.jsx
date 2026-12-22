@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 import RoundResults from "./RoundResults.jsx";
 import { saveRound } from "../utils/history.js";
@@ -17,9 +17,10 @@ export default function AlgebraGame({ settings, onChangeSettings }) {
     const [skipped, setSkipped] = useState(0);
     const [timeLeft, setTimeLeft] = useState(duration);
     const [skipMessage, setSkipMessage] = useState("");
-    // Goes up with every new problem. Used as a `key` so the answer boxes are rebuilt
-    // for each problem, which puts the cursor back in the first box.
-    const [problemNumber, setProblemNumber] = useState(1);
+    // Points at the first answer box, so we can put the cursor back in it for every new problem.
+    // (We used to rebuild the boxes for each problem instead, but on phones that closes the
+    // keyboard and jumps the page to the top.)
+    const firstInputRef = useRef(null);
 
     // Same countdown as Arithmetic.
     useEffect(() => {
@@ -51,7 +52,12 @@ export default function AlgebraGame({ settings, onChangeSettings }) {
     const goToNextProblem = () => {
         setProblem(generateProblem(settings));
         setAnswers(["", ""]);
-        setProblemNumber(problemNumber + 1);
+
+        // Back to the first box (matters for systems, where you might have been typing in the y box).
+        // The box stays on screen, so the phone keyboard stays open too.
+        if (firstInputRef.current) {
+            firstInputRef.current.focus();
+        }
     };
 
     // As soon as every box for this problem is right, count it and move on.
@@ -105,7 +111,9 @@ export default function AlgebraGame({ settings, onChangeSettings }) {
     }
 
     return (
-        <main className="mx-auto flex min-h-screen max-w-xl flex-col justify-center px-6 pb-12 pt-28 lg:py-12">
+        // On phones the card sits near the top (justify-start) instead of the middle, so the question
+        // and the answer box stay visible above the keyboard. Bigger screens keep it centered.
+        <main className="mx-auto flex min-h-screen max-w-xl flex-col justify-start px-6 pb-12 pt-20 sm:justify-center sm:pt-28 lg:py-12">
             <div className="mb-4 flex justify-between font-semibold text-slate-600">
                 <span>Seconds left: {timeLeft}</span>
                 <span>
@@ -113,7 +121,7 @@ export default function AlgebraGame({ settings, onChangeSettings }) {
                 </span>
             </div>
 
-            <div className="flex flex-col items-center rounded-md border-2 border-slate-800 bg-white px-6 py-10 text-center shadow-[5px_5px_0_0_#1e293b] sm:p-10">
+            <div className="flex flex-col items-center rounded-md border-2 border-slate-800 bg-white px-6 py-8 text-center shadow-[5px_5px_0_0_#1e293b] sm:p-10">
                 <p className="font-semibold text-slate-500">{problem.instruction}</p>
 
                 {problem.lines.map((line) => (
@@ -128,12 +136,13 @@ export default function AlgebraGame({ settings, onChangeSettings }) {
                     </div>
                 )}
 
-                <div key={problemNumber} className="mt-8 flex flex-wrap justify-center gap-4">
+                <div className="mt-6 flex flex-wrap justify-center gap-4 sm:mt-8">
                     {problem.labels.map((label, i) => (
                         <label key={label} className="flex items-center gap-x-2 text-2xl font-semibold text-slate-700">
                             {label} =
                             <input
                                 type="text"
+                                ref={i === 0 ? firstInputRef : null}
                                 autoFocus={i === 0}
                                 value={answers[i]}
                                 onChange={(e) => handleAnswerChange(i, e.target.value)}
@@ -143,9 +152,13 @@ export default function AlgebraGame({ settings, onChangeSettings }) {
                     ))}
                 </div>
 
+                {/* onMouseDown + preventDefault: the button doesn't steal focus from the answer box */}
                 <button
                     type="button"
                     onClick={skipProblem}
+                    onMouseDown={(e) => {
+                        e.preventDefault();
+                    }}
                     className="mt-6 cursor-pointer rounded-md border-2 border-slate-300 px-6 py-2 text-sm font-semibold text-slate-600 transition-colors hover:border-slate-800 hover:text-slate-900"
                 >
                     Skip

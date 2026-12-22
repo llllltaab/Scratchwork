@@ -27,7 +27,7 @@ export default function SlopeGraph({ x1, y1, x2, y2 }) {
     const rightY = y1 + slope * (size - x1);
 
     return (
-        <svg viewBox={`0 0 ${width} ${width}`} className="w-60 rounded-md border-2 border-slate-800 bg-white sm:w-72">
+        <svg viewBox={`0 0 ${width} ${width}`} className="w-52 rounded-md border-2 border-slate-800 bg-white sm:w-72">
             {/* grid lines */}
             {gridNumbers.map((n) => (
                 <g key={n} stroke="#e2e8f0" strokeWidth="1">
@@ -49,7 +49,7 @@ export default function SlopeGraph({ x1, y1, x2, y2 }) {
 
             {/* Numbers along both axes (-5 to 5, skipping 0 which gets one label at the center).
                 They're drawn last with a white outline, so they stay readable even where the line crosses them. */}
-            <g fontSize="10" fill="#64748b" stroke="white" strokeWidth="3" paintOrder="stroke">
+            <g fontSize="12" fill="#64748b" stroke="white" strokeWidth="3" paintOrder="stroke">
                 {gridNumbers.map((n) => {
                     if (n === 0 || n === -size || n === size) return null;
 

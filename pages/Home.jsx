@@ -122,7 +122,9 @@ export default function Home() {
             <section
                 onTouchStart={handleTouchStart}
                 onTouchEnd={handleTouchEnd}
-                className="relative mt-4 flex min-h-0 w-full flex-1 items-center justify-center overflow-hidden"
+                // touch-none: on this area the phone's browser no longer uses vertical swipes to pull
+                // the whole page up and down. Our swipe code above handles them instead. Taps still work.
+                className="relative mt-4 flex min-h-0 w-full flex-1 touch-none items-center justify-center overflow-hidden"
             >
                 {subjects.map((subject, index) => {
                     // How far this card is from the active one. Because the carousel wraps,
