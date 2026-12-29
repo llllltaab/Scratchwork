@@ -15,7 +15,7 @@ export const description = {
         "Before you start, you can pick which kinds you want, turn fractions on or off, and choose how long the round lasts. " +
         "Type fractions like 3/4. Stuck? Press Skip to see the answer and move on. Skips are counted too.",
 
-    Geometry: "Coming soon.",
+    Geometry: "Geometry is coming on January 5! Practice shapes, angles, areas and more against the clock.",
     "Calculus I": "Coming soon.",
     "Calculus II": "Coming soon.",
     "Calculus III": "Coming soon.",

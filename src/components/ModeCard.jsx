@@ -12,7 +12,9 @@ const positions = {
 const hiddenAbove = "-translate-y-[300px] scale-75 opacity-0 pointer-events-none";
 const hiddenBelow = "translate-y-[300px] scale-75 opacity-0 pointer-events-none";
 
-export default function ModeCard({ symbol, title, description, to, comingSoon = false, offset, onSelect, onOpen }) {
+// comingSoonText: what the disabled button says on a card that isn't ready yet.
+// Defaults to "Coming soon"; a subject can set its own, like "Coming January 5".
+export default function ModeCard({ symbol, title, description, to, comingSoon = false, comingSoonText = "Coming soon", offset, onSelect, onOpen }) {
   const isActive = offset === 0;
   const position = positions[offset] ?? (offset < 0 ? hiddenAbove : hiddenBelow);
 
@@ -41,7 +43,7 @@ export default function ModeCard({ symbol, title, description, to, comingSoon = 
 
         {comingSoon ? (
           <button type="button" disabled className="mt-6 rounded-md border-2 border-dashed border-slate-300 px-10 py-3 font-semibold text-slate-400">
-            Coming soon
+            {comingSoonText}
           </button>
         ) : (
           <Link to={to} className="mt-6 rounded-md border-2 border-slate-800 bg-slate-800 px-10 py-3 font-semibold text-white transition-colors hover:bg-slate-700">

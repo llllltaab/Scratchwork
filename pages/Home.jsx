@@ -9,7 +9,7 @@ import DescriptionCard from "../src/components/DescriptionCard.jsx";
 const subjects = [
     { id: "arithmetic", symbol: "+ − × ÷", title: "Arithmetic", description: "Addition, subtraction, multiplication and division.", comingSoon: false },
     { id: "algebra-1", symbol: "y = mx + b", title: "Algebra I", description: "Linear equations, slopes and solving for x.", comingSoon: false },
-    { id: "geometry", symbol: "πr²", title: "Geometry", description: "Shapes, angles, areas and proofs.", comingSoon: true },
+    { id: "geometry", symbol: "πr²", title: "Geometry", description: "Shapes, angles, areas and proofs.", comingSoon: true, comingSoonText: "Coming January 5" },
     { id: "calculus-1", symbol: "dy/dx", title: "Calculus I", description: "Limits, derivatives and their uses.", comingSoon: true },
     { id: "calculus-2", symbol: "Σ aₙ", title: "Calculus II", description: "Integrals, sequences and series.", comingSoon: true },
     { id: "calculus-3", symbol: "∇f(x, y, z)", title: "Calculus III", description: "Multivariable calculus and vector fields.", comingSoon: true },
